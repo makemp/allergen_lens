@@ -1,0 +1,26 @@
+#!/usr/bin/env ruby
+# Usage: bin/eval [--typos]     Needs Ollama running with the configured model.
+
+ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../Gemfile", __dir__)
+require "bundler/setup"
+require "rails"
+require_relative "../eval/evaluation"
+
+scores = Evaluation.new(typos: ARGV.include?("--typos")).run { $stderr.print "." }
+$stderr.puts
+
+puts "| | Fully right | Found | Check the packet | Missed | Wrong |", "|---|---|---|---|---|---|"
+scores.each do |approach, recipes|
+  all = recipes.values
+  found, flagged, missed, wrong = %i[found flagged missed wrong].map { |kind| all.sum { |score| score.public_send(kind).size } }
+  right = all.count { |score| (score.flagged + score.missed + score.wrong).empty? }
+  puts "| #{approach} | #{right} of #{all.size} | #{found} of #{found + flagged + missed} | #{flagged} | #{missed} | #{wrong} |"
+end
+
+puts
+scores.each do |approach, recipes|
+  recipes.each do |name, score|
+    notes = %i[flagged missed wrong].filter_map { |kind| "#{kind} #{score.public_send(kind).join(", ")}" if score.public_send(kind).any? }
+    puts "#{approach}, #{name}: #{notes.join("; ")}" if notes.any?
+  end
+end

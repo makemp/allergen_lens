@@ -1,0 +1,177 @@
+module AllergenLens
+  VERSION: String
+
+  type level = :contains | :check
+
+  self.@config: Configuration?
+
+  def self.config: () -> Configuration
+  def self.configure: () { (Configuration) -> void } -> void
+  def self.scan: (?text: String?, ?image: String?) -> Result
+
+  class Error < StandardError
+  end
+
+  class InputError < Error
+  end
+
+  class OcrError < Error
+  end
+
+  class ModelError < Error
+  end
+
+  class Allergen
+    ALL: Array[Allergen]
+
+    attr_reader key: Symbol
+    attr_reader name: String
+
+    def self.new: (key: Symbol, name: String) -> Allergen
+    def self.all: () -> Array[Allergen]
+    def self.find: (String | Symbol key) -> Allergen
+  end
+
+  class Configuration
+    attr_accessor ollama_url: String
+    attr_accessor model: String
+    attr_accessor model_timeout: Numeric
+    attr_accessor tesseract_command: String
+    attr_accessor ocr_language: String
+    attr_accessor ocr_timeout: Numeric
+    attr_accessor max_text_length: Integer
+    attr_accessor max_image_bytes: Integer
+
+    def initialize: () -> void
+  end
+
+  class Finding
+    attr_reader allergen: Allergen
+    attr_reader evidence: Array[String]
+
+    def self.new: (allergen: Allergen, evidence: Array[String]) -> Finding
+  end
+
+  class Result
+    attr_reader text: String
+    attr_reader ingredients: Array[String]
+    attr_reader contains: Array[Finding]
+    attr_reader check: Array[Finding]
+    attr_reader unrecognised: Array[String]
+    attr_reader model_error: String?
+
+    def initialize: (
+      text: String, ingredients: Array[String], contains: Array[Finding], check: Array[Finding],
+      unrecognised: Array[String], ?model_error: String?
+    ) -> void
+    def model_used?: () -> bool
+    def to_h: () -> Hash[Symbol, untyped]
+
+    private
+
+    def evidence_by_allergen: (Array[Finding] findings) -> Hash[Symbol, Array[String]]
+  end
+
+  class Rulebook
+    PATH: String
+    LEVELS: Array[level]
+    FREE_FROM: Hash[String, Array[Symbol]]
+    FREE_FROM_PATTERN: Regexp
+    VEGAN_PATTERN: Regexp
+    VEGAN: Array[Symbol]
+
+    class Hit
+      attr_reader allergen: Allergen
+      attr_reader level: level
+      attr_reader phrase: String
+
+      def self.new: (allergen: Allergen, level: level, phrase: String) -> Hit
+      def with: (?allergen: Allergen, ?level: level, ?phrase: String) -> Hit
+    end
+
+    self.@default: Rulebook?
+
+    @phrases: Hash[String, Array[[ Allergen, level ]]]
+    @pattern: Regexp
+
+    def self.default: () -> Rulebook
+    def self.normalize: (String text) -> String
+    def initialize: (Hash[String, untyped] rules) -> void
+    def hits: (String text) -> Array[Hit]
+    def recognises?: (String ingredient) -> bool
+
+    private
+
+    def segments: (String text) -> Array[String]
+    def free_from: (String segment) -> Array[Symbol]
+  end
+
+  interface _Reader
+    def read: (String path) -> String
+  end
+
+  interface _Model
+    def ingredients: (String recipe) -> Array[String]
+  end
+
+  class Tesseract
+    SIGNATURES: Array[Regexp]
+
+    @config: Configuration
+
+    def initialize: (?Configuration config) -> void
+    def read: (String path) -> String
+
+    private
+
+    def verify: (String path) -> void
+    def run: (*String command) -> String
+  end
+
+  class Ollama
+    INSTRUCTIONS: String
+    SCHEMA: Hash[Symbol, untyped]
+    NETWORK_ERRORS: Array[singleton(StandardError)]
+
+    @config: Configuration
+
+    def initialize: (?Configuration config) -> void
+    def ingredients: (String recipe) -> Array[String]
+    def chat: (String instructions, String message, Hash[Symbol, untyped] schema) -> Hash[String, untyped]
+
+    private
+
+    def post: (Hash[Symbol, untyped] payload) -> Hash[String, untyped]
+  end
+
+  class Scanner
+    SIMILAR: Float
+
+    @config: Configuration
+    @rulebook: Rulebook
+    @reader: _Reader
+    @model: _Model
+
+    def initialize: (?config: Configuration, ?rulebook: Rulebook, ?reader: _Reader, ?model: _Model) -> void
+    def scan_image: (String path) -> Result
+    def scan_text: (String text) -> Result
+
+    private
+
+    def ask_model: (String text) -> [ Array[String], String? ]
+    def model_hits: (Array[String] ingredients, String text) -> Array[Rulebook::Hit]
+    def written_down?: (String phrase, Array[String] words) -> bool
+    def alike?: (String word, String candidate) -> bool
+    def findings: (Array[Rulebook::Hit] hits) -> Array[Finding]
+  end
+end
+
+module DidYouMean
+  module Levenshtein
+    def self?.distance: (String, String) -> Integer
+  end
+
+  module JaroWinkler
+    def self?.distance: (String, String) -> Float
+  end
+end

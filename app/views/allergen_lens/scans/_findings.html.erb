@@ -1,0 +1,5 @@
+<ul class="findings <%= style %>">
+  <% findings.each do |finding| %>
+    <li><strong><%= finding.allergen.name %></strong> <span><%= finding.evidence.to_sentence %></span></li>
+  <% end %>
+</ul>

@@ -1,0 +1,21 @@
+<header>
+  <h1><%= link_to "AllergenLens", root_path %></h1>
+  <p>Add a bake recipe and get a draft of its allergen list.</p>
+</header>
+
+<% if @error %>
+  <p class="notice error" role="alert"><%= @error %></p>
+<% end %>
+
+<%= render "result", result: @result if @result %>
+
+<%= form_with url: scan_path, multipart: true, class: "recipe" do |form| %>
+  <%= form.label :text, "Recipe" %>
+  <%= form.text_area :text, value: @text, rows: 9, maxlength: AllergenLens.config.max_text_length,
+        placeholder: "200g butter\n2 eggs\n180g plain flour" %>
+
+  <%= form.label :photo, "Or a photo of it (JPEG, PNG or WebP)" %>
+  <%= form.file_field :photo, accept: "image/jpeg,image/png,image/webp" %>
+
+  <%= form.submit "Find allergens" %>
+<% end %>

@@ -1,0 +1,26 @@
+<section class="result" aria-labelledby="result-title">
+  <h2 id="result-title">Draft allergen list</h2>
+  <p class="notice">Check this against your packets before you share it. It can be wrong.</p>
+
+  <% unless result.model_used? %>
+    <p class="notice error">Spelling mistakes may have been missed, because the language model didn’t run. <%= result.model_error %></p>
+  <% end %>
+
+  <h3>Contains</h3>
+  <% if result.contains.any? %>
+    <%= render "findings", findings: result.contains, style: "contains" %>
+  <% else %>
+    <p>No allergens found in this recipe.</p>
+  <% end %>
+
+  <% if result.check.any? %>
+    <h3>Check the packet</h3>
+    <p>These depend on the brand you use.</p>
+    <%= render "findings", findings: result.check, style: "check" %>
+  <% end %>
+
+  <% if result.unrecognised.any? %>
+    <h3>Not recognised</h3>
+    <p>There is no rule for these, so check them yourself: <%= result.unrecognised.to_sentence %>.</p>
+  <% end %>
+</section>

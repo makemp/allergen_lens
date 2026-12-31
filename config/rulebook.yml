@@ -1,0 +1,564 @@
+# What each ingredient means for the 14 UK allergens.
+#
+#   contains  the ingredient has this allergen
+#   check     it depends on the brand, so the baker has to read the packet
+#   none      known, and none of the 14. Also stops a shorter phrase matching:
+#             "coconut milk" here keeps it from counting as "milk"
+#
+# The longest matching phrase wins. Plurals in -s and -es are automatic.
+# A phrase may be listed under several allergens.
+
+contains:
+  gluten:
+    - flour
+    - wheat
+    - wheatgerm
+    - spelt
+    - rye
+    - barley
+    - oat
+    - oatmeal
+    - oat milk
+    - oat cream
+    - bran
+    - semolina
+    - durum
+    - bulgur
+    - couscous
+    - kamut
+    - einkorn
+    - emmer
+    - farro
+    - malt
+    - malted milk
+    - malt extract
+    - horlicks
+    - bread
+    - bread flour
+    - pastry flour
+    - breadcrumb
+    - brioche
+    - biscuit
+    - digestive
+    - digestive biscuit
+    - hobnob
+    - cookie
+    - oreo
+    - biscoff
+    - speculoos
+    - cracker
+    - cream cracker
+    - graham cracker
+    - shortbread
+    - amaretti
+    - sponge finger
+    - ladyfinger
+    - savoiardi
+    - wafer
+    - pretzel
+    - pastry
+    - filo
+    - phyllo
+    - cake mix
+    - pancake mix
+    - granola
+    - muesli
+    - weetabix
+    - pasta
+    - noodle
+    - beer
+    - ale
+    - stout
+    - lager
+    - guinness
+    - soy sauce
+    - soya sauce
+  milk:
+    - milk
+    - buttermilk
+    - milk powder
+    - malted milk
+    - horlicks
+    - condensed milk
+    - evaporated milk
+    - lactose
+    - whey
+    - casein
+    - dairy
+    - butter
+    - brown butter
+    - ghee
+    - buttercream
+    - cream
+    - creme fraiche
+    - creme patissiere
+    - half and half
+    - ice cream
+    - irish cream
+    - custard
+    - yogurt
+    - yoghurt
+    - yoghourt
+    - kefir
+    - quark
+    - cheese
+    - cream cheese
+    - cheddar
+    - parmesan
+    - mozzarella
+    - mascarpone
+    - ricotta
+    - feta
+    - stilton
+    - gruyere
+    - philadelphia
+    - white chocolate
+    - milk chocolate
+    - ganache
+    - dulce de leche
+    - fudge
+    - toffee
+    - butterscotch
+    - lemon curd
+    - frangipane
+    - brioche
+    - nutella
+    - hazelnut spread
+  egg:
+    - egg
+    - egg white
+    - egg yolk
+    - yolk
+    - egg wash
+    - egg powder
+    - albumen
+    - meringue
+    - mayonnaise
+    - custard
+    - creme patissiere
+    - lemon curd
+    - frangipane
+    - brioche
+    - royal icing
+    - advocaat
+    - nougat
+    - amaretti
+    - macaron
+    - sponge finger
+    - ladyfinger
+    - savoiardi
+  nuts:
+    - nut
+    - almond
+    - almond flour
+    - almond meal
+    - almond milk
+    - almond butter
+    - ground almond
+    - hazelnut
+    - hazelnut flour
+    - hazelnut milk
+    - hazelnut butter
+    - hazelnut spread
+    - nutella
+    - walnut
+    - walnut oil
+    - cashew
+    - cashew milk
+    - cashew butter
+    - cashew cream
+    - pecan
+    - pistachio
+    - pistachio cream
+    - pistachio butter
+    - macadamia
+    - brazil nut
+    - nut butter
+    - nut milk
+    - marzipan
+    - almond paste
+    - frangipane
+    - praline
+    - gianduja
+    - nougat
+    - amaretti
+    - macaron
+  peanuts:
+    - peanut
+    - peanut butter
+    - peanut flour
+    - peanut oil
+    - groundnut
+    - groundnut oil
+    - monkey nut
+  soya:
+    - soy
+    - soya
+    - soy milk
+    - soya milk
+    - soy cream
+    - soya cream
+    - soy yogurt
+    - soya yogurt
+    - soya yoghurt
+    - soy flour
+    - soya flour
+    - soybean
+    - soy sauce
+    - soya sauce
+    - tamari
+    - tofu
+    - miso
+    - edamame
+  sesame:
+    - sesame
+    - tahini
+    - halva
+    - halwa
+    - hummus
+  mustard:
+    - mustard
+  celery:
+    - celery
+    - celeriac
+  lupin:
+    - lupin
+    - lupine
+    - lupin flour
+  fish:
+    - fish
+    - anchovy
+    - anchovies
+    - salmon
+    - tuna
+    - cod
+    - fish sauce
+    - worcestershire
+    - worcester sauce
+  crustaceans:
+    - prawn
+    - shrimp
+    - crab
+    - lobster
+    - crayfish
+  molluscs:
+    - mussel
+    - oyster
+    - squid
+    - clam
+    - scallop
+  sulphites:
+    - sulphite
+    - sulfite
+    - sulphur dioxide
+    - sulfur dioxide
+    - metabisulphite
+    - metabisulfite
+    - e220
+    - e221
+    - e222
+    - e223
+    - e224
+    - e226
+    - e227
+    - e228
+
+check:
+  gluten:
+    - worcestershire
+    - worcester sauce
+    - stock cube
+    - vegetable stock
+    - suet
+    - sprinkle
+    - hundreds and thousands
+    - corn flake
+    - cornflake
+    - rice krispie
+    - puffed rice
+    - miso
+    - tamari
+    - marshmallow fluff
+    - candy
+    - sweets
+    - icing
+    - frosting
+  milk:
+    - margarine
+    - baking spread
+    - spread
+    - stork
+    - chocolate
+    - dark chocolate
+    - plain chocolate
+    - bittersweet chocolate
+    - semisweet chocolate
+    - semi sweet chocolate
+    - chocolate chip
+    - caramel
+    - sprinkle
+    - hundreds and thousands
+    - icing
+    - frosting
+    - biscuit
+    - digestive
+    - digestive biscuit
+    - cookie
+    - shortbread
+    - bread
+    - pastry
+    - candy
+    - sweets
+  egg:
+    - egg substitute
+    - egg replacer
+    - marzipan
+    - almond paste
+    - marshmallow
+    - marshmallow fluff
+    - ice cream
+    - fondant
+    - icing
+    - frosting
+    - pasta
+    - noodle
+    - cookie
+  nuts:
+    - almond extract
+    - almond essence
+    - almond flavouring
+    - amaretto
+    - mincemeat
+    - granola
+    - muesli
+  soya:
+    - lecithin
+    - margarine
+    - baking spread
+    - spread
+    - shortening
+    - chocolate
+    - dark chocolate
+    - plain chocolate
+    - bittersweet chocolate
+    - semisweet chocolate
+    - semi sweet chocolate
+    - white chocolate
+    - milk chocolate
+    - chocolate chip
+    - bread
+    - biscuit
+    - cookie
+    - sprinkle
+    - hundreds and thousands
+  celery:
+    - stock cube
+    - vegetable stock
+  sulphites:
+    - dried apricot
+    - dried fruit
+    - mixed fruit
+    - sultana
+    - golden raisin
+    - mincemeat
+    - mixed peel
+    - candied peel
+    - glace cherry
+    - glace cherries
+    - candied cherry
+    - candied cherries
+    - maraschino cherry
+    - maraschino cherries
+    - crystallised ginger
+    - candied ginger
+    - desiccated coconut
+    - wine
+    - marsala
+    - sherry
+    - cider
+    - molasses
+
+none:
+  # Look like an allergen, but aren't one of the 14
+  - coconut milk
+  - coconut cream
+  - coconut butter
+  - coconut yogurt
+  - coconut yoghurt
+  - coconut flour
+  - rice milk
+  - cocoa butter
+  - apple butter
+  - butter bean
+  - cream of tartar
+  - rice flour
+  - corn flour
+  - cornflour
+  - gram flour
+  - chickpea flour
+  - potato flour
+  - tapioca flour
+  - cassava flour
+  - buckwheat flour
+  - buckwheat
+  - quinoa flour
+  - sorghum flour
+  - teff flour
+  - pine nut
+  - chestnut
+  - chestnut flour
+  - tiger nut
+  - flax egg
+  - chia egg
+  - oyster mushroom
+  - malt whisky
+  # Methods and equipment, not ingredients
+  - cream the
+  - cream together
+  - cream until
+  - fish slice
+  - butter knife
+  - bread knife
+  - bread maker
+  - bread machine
+  - biscuit cutter
+  - biscuit tin
+  - cookie cutter
+  - cookie sheet
+  - cookie scoop
+  - pastry brush
+  - pastry cutter
+  - pastry blender
+  - egg beater
+  - egg timer
+  # Everyday baking ingredients
+  - sugar
+  - icing sugar
+  - sweetener
+  - stevia
+  - honey
+  - golden syrup
+  - maple syrup
+  - corn syrup
+  - glucose syrup
+  - agave
+  - syrup
+  - treacle
+  - jam
+  - jelly
+  - salt
+  - pepper
+  - water
+  - ice
+  - baking powder
+  - baking soda
+  - bicarbonate of soda
+  - bicarb
+  - yeast
+  - vanilla
+  - lemon extract
+  - food colouring
+  - food coloring
+  - cinnamon
+  - nutmeg
+  - ginger
+  - mixed spice
+  - pumpkin spice
+  - clove
+  - allspice
+  - cardamom
+  - anise
+  - aniseed
+  - caraway
+  - cumin
+  - turmeric
+  - saffron
+  - paprika
+  - chilli
+  - rosemary
+  - thyme
+  - mint
+  - lavender
+  - rose water
+  - rosewater
+  - orange blossom water
+  - cocoa
+  - cacao
+  - coffee
+  - espresso
+  - tea
+  - matcha
+  - oil
+  - lard
+  - vinegar
+  - cornstarch
+  - starch
+  - cornmeal
+  - polenta
+  - rice
+  - tapioca
+  - arrowroot
+  - potato
+  - potatoes
+  - gelatine
+  - gelatin
+  - agar
+  - pectin
+  - xanthan gum
+  - psyllium
+  - aquafaba
+  - coconut
+  - sunflower seed
+  - pumpkin seed
+  - poppy seed
+  - chia seed
+  - flaxseed
+  - flax
+  - linseed
+  - apple
+  - applesauce
+  - banana
+  - pear
+  - plum
+  - peach
+  - apricot
+  - cherry
+  - cherries
+  - strawberry
+  - strawberries
+  - raspberry
+  - raspberries
+  - blueberry
+  - blueberries
+  - blackberry
+  - blackberries
+  - cranberry
+  - cranberries
+  - berries
+  - currant
+  - raisin
+  - prune
+  - date
+  - fig
+  - lemon
+  - lime
+  - orange
+  - grapefruit
+  - pineapple
+  - mango
+  - passion fruit
+  - rhubarb
+  - carrot
+  - courgette
+  - zucchini
+  - pumpkin
+  - beetroot
+  - onion
+  - garlic
+  - olive
+  - chive
+  - rum
+  - brandy
+  - whisky
+  - whiskey
+  - bourbon

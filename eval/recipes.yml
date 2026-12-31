@@ -1,0 +1,294 @@
+# 24 recipes picked at random (seed 14) from the baking recipes on
+# https://based.cooking, which are in the public domain (commit a3eca801).
+#
+# expected: allergens the recipe certainly contains, labelled by hand.
+# Brand-dependent ones, such as sulphites in wine, are left out.
+
+- name: banana-oatmeal-cookies
+  expected: [ gluten ]
+  text: |
+    2 ripe bananas (250 g/9 oz peeled)
+    100g (3.5 oz) of oatmeal
+    1 table spoon of cinnamon powder (optional)
+    1 table spoon of honey (optional)
+
+- name: batter-pudding
+  expected: [ gluten, egg, milk ]
+  text: |
+    Six eggs.
+    Eight table-spoonfuls of sifted flour.
+    One quart of milk.
+    A spoonful of salt.
+
+- name: butter-cake
+  expected: [ gluten, egg, milk ]
+  text: |
+    For steps 1-5:
+    250g unsalted butter (warm to room temperature first)
+    130g caster sugar
+    1tsp vanilla extract
+    4 egg yolks
+    200g sifted self-raising flour (use as little as 180g for a moister texture)
+    60mL milk
+    (optional) 30g cocoa powder (for a marbled appearance)
+    For the meringue in step 6:
+    50g caster sugar
+    Egg whites separated from the yolks above
+
+- name: challah-bread
+  expected: [ gluten, egg ]
+  text: |
+    600ml ( 1 Pint ) warm water
+    1 tablespoon dry active baking yeast
+    7 tablespoons honey
+    1.5kg flour
+    3 eggs
+    1 tablespoon salt
+    1 tablespoon poppy seeds
+    4 tablespoons olive oil
+
+- name: chocolate_cake
+  expected: [ gluten, egg, milk ]
+  text: |
+    100g (or 3/4 cup) of Flour
+    150g (or 1/2 cup) of Butter
+    100g (or 3/4 cup) of Cocoa
+    300g (or 1 cup) of Sugar
+    100ml of Coffee
+    6 Eggs
+    2 tea spoons of Baking Powder
+
+- name: cinnaroll
+  expected: [ gluten, egg, milk ]
+  text: |
+    For the dough:
+    1 cup Milk
+    2 teaspoons Instant Yeast
+    1/4 cup Sugar
+    2 Eggs
+    1/4 cup softened Butter
+    3 cups Flour
+    A pinch of Salt
+    For the filling:
+    1.5 cups Sugar
+    1/2 cup softened Butter
+    4 tablespoons ground Cinnamon
+
+- name: cocoanut-pudding
+  expected: [ egg, milk ]
+  text: |
+    A quarter of a pound of cocoa-nut, grated.
+    A quarter of a pound of powdered white sugar.
+    Three ounces and a half of fresh butter.
+    The whites only of six eggs.
+    A table-spoonful of wine and brandy mixed.
+    Half a tea-spoonful of rose-water.
+
+- name: creme-brulee
+  expected: [ egg, milk ]
+  text: |
+    400 ml high fat cream
+    140 ml whole milk
+    85 g sugar (preferred brown)
+    5 egg yolk
+    1 vanilla bean (mark, optionally essence)
+    Lemon peel, rubbed
+    Sugar for the top crust
+
+- name: crostata
+  expected: [ gluten ]
+  text: |
+    8 servings shortcrust pastry
+    300 g jam or marmalade
+
+- name: damper
+  expected: [ gluten, milk ]
+  text: |
+    4 cups self-raising flour
+    1 tablespoon butter, softened.
+    1 cup milk
+
+- name: grands-peres
+  expected: [ gluten, milk ]
+  text: |
+    1 cup flour
+    2 TSP baking powder
+    1 pinch salt
+    2 TB butter, cut into pieces
+    ½ cup milk
+    1 cup water
+    1 cup maple syrup
+
+- name: greek-easter-cookies
+  expected: [ gluten, egg, milk ]
+  text: |
+    1 lb of unsalted butter
+    3 cups of sugar
+    10 eggs
+    6 tsps baking powder
+    2 tsps baker’s ammonium
+    1 pinch of baking soda
+    2 tsp powder vanilla
+    Zest of 3 oranges
+    Zest of 2 lemons
+    1/2 cup orange juice
+    1 cup warmed milk
+    1 egg yolk whisked to brush cookies
+    Enough flour to make a soft pliable dough (about 9 cups or a bit more)
+
+- name: homemade-ice-cream
+  expected: [ milk ]
+  text: |
+    1 can (400-500 ml) condensed milk
+    500 ml heavy whipping cream (approx. 2 cups)
+    1 teaspoon vanilla extract
+    2 handfuls blended blueberries (or any mix-in of your choice)
+
+- name: italian-bread
+  expected: [ gluten ]
+  text: |
+    600g or 5 cups bread flour (or all-purpose if not available)
+    1 packet (appr. 2 1/4 tsp or 7g) active dry yeast
+    olive oil for greasing
+
+- name: kvass
+  expected: [ gluten ]
+  text: |
+    100 g of raisins
+    100 g of sugar
+    3 slices of black bread (e.g. pumpernickel bread, rye bread)
+    1-2 lemons
+    1 pkg (7 g) of active dry yeast
+    A handful of coffee beans (optional)
+    Non-citrus fruits, e.g. plums, apples, kiwi (optional)
+
+- name: matcha-cookies
+  expected: [ gluten, egg, milk, nuts ]
+  text: |
+    (for 13 cookies, 8 ~ 9cm in diameter)
+    115g Unsalted butter
+    60g Caster sugar
+    115g Brown sugar
+    55g Egg
+    153g Plain flour
+    12g Matcha powder
+    2g Baking soda
+    1g Salt
+    3g Vanilla extract
+    70g White coverture chocolate
+    45g Macadamia nut
+
+- name: naan-bread
+  expected: [ gluten, milk ]
+  text: |
+    All-purpose flour 3 cups
+    Active dry yeast 1 tbsp
+    Sugar 2 tbsp
+    Warm Milk 1 cup
+    Butter melted 2 tbsp
+    Oil - little to grease
+    Salt - 1 1/2 teaspoons
+
+- name: oatmeal-pancakes
+  expected: [ gluten, egg, milk ]
+  text: |
+    2 eggs
+    40g sugar (3 tbsp)
+    20g honey (1 tbsp)
+    60ml milk (4 tbsp) (you can use water instead)
+    120g oat flour (1 cup)
+    1 tsp baking powder (or baking soda + some acid to activate it)
+    Raspberry jam (optional)
+
+- name: oaty-pancakes
+  expected: [ gluten, egg, milk ]
+  text: |
+    3⁄4 cup milk
+    3⁄4 cup rolled oats
+    1 egg
+    1⁄2 teaspoon salt
+    2-3 tablespoon sugar
+    1⁄2 cup flour
+    2 teaspoon baking powder
+    2 teaspoon baking soda
+    25g butter (melted)
+
+- name: pate-chinois
+  expected: [ gluten, fish, milk, soya ]
+  text: |
+    Mashed potatoes layer
+    1½ lb of potatoes or around 6 big one, peeled and diced
+    2 tbsp of butter
+    ½ cup milk
+    1 tsp of  herbs de Provence or dried parsley
+    (optional) ½ cup of strong cheddar cheese, grated
+    Pinch of nutmeg
+    Paprika
+    Beef layer
+    1 tbsp of butter
+    1 lb of ground beef
+    1 onion, diced
+    1 tbsp of soya sauce
+    1 tbsp of herbs de Provence
+    1 tsp of Worcestershire sauce
+    Corn layer
+    1 small can (around 14oz) of whole kernel corn
+    1 small can (around 14oz) of cream style corn
+
+- name: puff-pastry
+  expected: [ gluten, milk ]
+  text: |
+    5 cups bread flour
+    2 1/2 teaspoons salt
+    2 cups water
+    2 cups unsalted butter, softened
+
+- name: pumpkin-loaves
+  expected: [ gluten, egg, milk ]
+  text: |
+    2 cups flour
+    1/2 teaspoon salt
+    1/2 teaspoon baking powder
+    1 teaspoon baking soda
+    1 teaspoon ground cloves
+    1 teaspoon ground cinnamon
+    1 teaspoon ground nutmeg
+    1/2 teaspoon grated ginger
+    2 cups sugar
+    3/4 cup butter
+    2 eggs
+    1 can (1 lb) pumpkin
+
+- name: shepherds-pie
+  expected: [ milk ]
+  text: |
+    600 grams (g) of mealy/floury potatoes
+    2 onions
+    2 carrots
+    4 tablespoons (tbsp.) of oil
+    800 g of minced lamb
+    100 g of frozen peas
+    2 tbsp. of tomato paste/puree
+    300 milliliters (ml) beef stock
+    1 tbsp. of sweet or smoked paprika
+    30 g of butter
+    200 ml of milk
+    1 pinch of nutmeg
+
+- name: sourdough-bread-with-seeds-and-grains
+  expected: [ gluten, sesame ]
+  text: |
+    For the preparation
+    100g grain of choice (e.g. rye, spelt and wheat)
+    40g linseed
+    30g sesame
+    30g sunflower seeds
+    600g water
+    For the bread
+    400g sourdough
+    200g water (25-35°C)
+    200g rye flour
+    300g wheat flour
+    20g sea salt
+    2tsp bread spice
+    soaked seeds and grains
