@@ -1,13 +1,13 @@
 require "test_helper"
 
 class ScansTest < ActionDispatch::IntegrationTest
-  # Nothing listens on port 1, so these also cover running without the model.
+  # Without a key these also cover running without the model.
   setup do
-    @ollama_url = AllergenLens.config.ollama_url
-    AllergenLens.config.ollama_url = "http://127.0.0.1:1"
+    @api_key = AllergenLens.config.api_key
+    AllergenLens.config.api_key = nil
   end
 
-  teardown { AllergenLens.config.ollama_url = @ollama_url }
+  teardown { AllergenLens.config.api_key = @api_key }
 
   test "shows the form" do
     get "/"

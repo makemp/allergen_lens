@@ -3,7 +3,7 @@ ENV["RAILS_ENV"] = "test"
 require_relative "../test/dummy/config/environment"
 require "rails/test_help"
 
-# Stands in for the language model, so tests never need Ollama.
+# Stands in for the language model, so tests never call OpenRouter.
 FakeModel = Struct.new(:list) do
   def ingredients(_recipe)
     list.is_a?(Exception) ? raise(list) : list

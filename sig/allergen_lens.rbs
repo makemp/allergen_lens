@@ -33,8 +33,10 @@ module AllergenLens
   end
 
   class Configuration
-    attr_accessor ollama_url: String
+    attr_accessor api_key: String?
+    attr_accessor api_url: String
     attr_accessor model: String
+    attr_accessor reasoning_effort: String
     attr_accessor model_timeout: Numeric
     attr_accessor tesseract_command: String
     attr_accessor ocr_language: String
@@ -99,11 +101,19 @@ module AllergenLens
     def initialize: (Hash[String, untyped] rules) -> void
     def hits: (String text) -> Array[Hit]
     def recognises?: (String ingredient) -> bool
+    def claimed_absent: (String words) -> Array[Symbol]
 
     private
 
     def segments: (String text) -> Array[String]
-    def free_from: (String segment) -> Array[Symbol]
+  end
+
+  class Ingredient
+    attr_reader written: String
+    attr_reader names: Array[String]
+
+    def self.new: (written: String, names: Array[String]) -> Ingredient
+    def name: () -> String
   end
 
   interface _Reader
@@ -111,7 +121,7 @@ module AllergenLens
   end
 
   interface _Model
-    def ingredients: (String recipe) -> Array[String]
+    def ingredients: (String recipe) -> Array[Ingredient]
   end
 
   class Tesseract
@@ -128,25 +138,25 @@ module AllergenLens
     def run: (*String command) -> String
   end
 
-  class Ollama
+  class OpenRouter
     INSTRUCTIONS: String
     SCHEMA: Hash[Symbol, untyped]
+    PROVIDER: Hash[Symbol, untyped]
     NETWORK_ERRORS: Array[singleton(StandardError)]
 
     @config: Configuration
 
     def initialize: (?Configuration config) -> void
-    def ingredients: (String recipe) -> Array[String]
+    def ingredients: (String recipe) -> Array[Ingredient]
     def chat: (String instructions, String message, Hash[Symbol, untyped] schema) -> Hash[String, untyped]
 
     private
 
+    def ingredient: (Hash[String, untyped] item) -> Ingredient?
     def post: (Hash[Symbol, untyped] payload) -> Hash[String, untyped]
   end
 
   class Scanner
-    SIMILAR: Float
-
     @config: Configuration
     @rulebook: Rulebook
     @reader: _Reader
@@ -158,20 +168,14 @@ module AllergenLens
 
     private
 
-    def ask_model: (String text) -> [ Array[String], String? ]
-    def model_hits: (Array[String] ingredients, String text) -> Array[Rulebook::Hit]
-    def written_down?: (String phrase, Array[String] words) -> bool
-    def alike?: (String word, String candidate) -> bool
+    def ask_model: (String text) -> [ Array[Ingredient], String? ]
+    def text_hits: (String text, Array[Ingredient] ingredients) -> Array[Rulebook::Hit]
+    def model_hits: (String text, Array[Ingredient] ingredients) -> Array[Rulebook::Hit]
+    def name_hits: (Ingredient ingredient) -> Array[Rulebook::Hit]
+    def cleared?: (Ingredient ingredient, Allergen allergen) -> bool
+    def recognised?: (Ingredient ingredient) -> bool
+    def mentions?: (String text, String phrase) -> bool
+    def flat: (String text) -> String
     def findings: (Array[Rulebook::Hit] hits) -> Array[Finding]
-  end
-end
-
-module DidYouMean
-  module Levenshtein
-    def self?.distance: (String, String) -> Integer
-  end
-
-  module JaroWinkler
-    def self?.distance: (String, String) -> Float
   end
 end

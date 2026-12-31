@@ -5,6 +5,8 @@ require "allergen_lens"
 # the rulebook: the model alone, the rules alone, and AllergenLens (both).
 class Evaluation
   RECIPES = File.expand_path("recipes.yml", __dir__)
+  AT_ONCE = 8
+  ROUNDS = 3
   APPROACHES = [ "Model alone", "Rules alone", "AllergenLens" ].freeze
 
   # found:   expected allergens reported as contained
@@ -20,31 +22,30 @@ class Evaluation
 
   NoModel = Class.new { def ingredients(_recipe) = [] }
 
-  def initialize(typos: false, model: AllergenLens::Ollama.new)
+  # typos: the share of longer words to damage. Each round damages other words.
+  def initialize(typos: 0, model: AllergenLens::OpenRouter.new)
     @typos = typos
     @model = model
   end
 
-  # { "Model alone" => { "damper" => Score, ... }, ... }
+  # { "Model alone" => { [ "damper", 0 ] => Score, ... }, ... }
   def run
-    scores = APPROACHES.to_h { |approach| [ approach, {} ] }
+    rounds = (0...(@typos.zero? ? 1 : ROUNDS)).to_a
+    jobs = YAML.safe_load_file(RECIPES).product(rounds)
+    results = in_parallel(jobs) { |(recipe, _round), index| answers(recipe, index) }
 
-    YAML.safe_load_file(RECIPES).each_with_index do |recipe, index|
-      text = @typos ? add_typos(recipe["text"], Random.new(index)) : recipe["text"]
-      expected = recipe["expected"].map(&:to_sym)
-
-      APPROACHES.zip([ ask_model(text), scan(text, NoModel.new), scan(text, @model) ]) do |approach, answer|
-        scores[approach][recipe["name"]] = Score.of(expected, *answer)
+    APPROACHES.each_with_index.to_h do |approach, column|
+      scores = jobs.zip(results).to_h do |(recipe, round), result|
+        [ [ recipe["name"], round ], Score.of(recipe["expected"].map(&:to_sym), *result[column]) ]
       end
-      yield recipe["name"] if block_given?
+      [ approach, scores ]
     end
-    scores
   end
 
-  # Damages about one word in four, the way hurried typing and OCR do.
+  # Drops, swaps or replaces a letter, the way hurried typing and OCR do.
   def add_typos(text, random)
     text.gsub(/[[:alpha:]]{4,}/) do |word|
-      next word if random.rand >= 0.25
+      next word if random.rand >= @typos
 
       at = random.rand(1..word.length - 2)
       case random.rand(3)
@@ -56,9 +57,41 @@ class Evaluation
   end
 
   private
+    # Yields each job with its index, AT_ONCE at a time, and keeps the order.
+    def in_parallel(jobs)
+      queue = Queue.new(jobs.each_with_index.to_a).close
+      results = Array.new(jobs.size)
+      workers = Array.new(AT_ONCE) do
+        Thread.new do
+          Thread.current.report_on_exception = false # join raises it anyway
+          while (job, index = queue.pop)
+            results[index] = yield(job, index)
+          end
+        end
+      end
+      workers.each(&:join)
+      results
+    end
+
+    def answers(recipe, index)
+      text = add_typos(recipe["text"], Random.new(index))
+      [ patiently { ask_model(text) }, scan(text, NoModel.new), patiently { scan(text, @model) } ]
+    end
+
+    # OpenRouter turns requests away when too many are in progress.
+    def patiently(waits = [ 2, 4, 8, 16 ])
+      yield
+    rescue AllergenLens::ModelError
+      raise if waits.empty?
+
+      sleep waits.first
+      waits = waits.drop(1)
+      retry
+    end
+
     def scan(text, model)
       result = AllergenLens::Scanner.new(model:).scan_text(text)
-      raise "The model failed: #{result.model_error}" unless result.model_used?
+      raise AllergenLens::ModelError, result.model_error unless result.model_used?
 
       [ result.contains, result.check ].map { |findings| findings.map { |finding| finding.allergen.key } }
     end
@@ -66,8 +99,8 @@ class Evaluation
     def ask_model(text)
       keys = AllergenLens::Allergen.all.map { |allergen| allergen.key.to_s }
       schema = {
-        type: "object", required: [ "allergens" ],
-        properties: { allergens: { type: "array", maxItems: keys.size, items: { type: "string", enum: keys } } }
+        type: "object", required: [ "allergens" ], additionalProperties: false,
+        properties: { allergens: { type: "array", items: { type: "string", enum: keys } } }
       }
       instructions = "List which of these food allergens the user's recipe contains: #{keys.join(", ")}. " \
                      "Only include allergens that are really in it."

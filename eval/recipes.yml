@@ -1,8 +1,10 @@
-# 24 recipes picked at random (seed 14) from the baking recipes on
-# https://based.cooking, which are in the public domain (commit a3eca801).
+# 48 of the 68 baking recipes on https://based.cooking, picked at random (seeds 14
+# and 15). They are in the public domain (commit a3eca801).
 #
 # expected: allergens the recipe certainly contains, labelled by hand.
 # Brand-dependent ones, such as sulphites in wine, are left out.
+#
+# Please don't edit the rulebook to fix a failure here. Add a test instead.
 
 - name: banana-oatmeal-cookies
   expected: [ gluten ]
@@ -292,3 +294,302 @@
     20g sea salt
     2tsp bread spice
     soaked seeds and grains
+
+- name: apple-pie
+  expected: [ gluten, egg, milk ]
+  text: |
+    Filling
+    900 g (4-5) golden delicious apples
+    15 g (1 tbsp) lemon juice
+    50 g white sugar
+    65 g brown sugar
+    5 g (1 tsp) cinnamon
+    1-2 g nutmeg
+    15 g cornstarch
+    15 g ice water
+    226 g (2 sticks) cold butter, cut into slices
+    Crust
+    350 g flour
+    5 g salt
+    30 g white sugar
+    225 g butter
+    50-100 ml ice water
+    Egg Wash
+    1 egg (optional)
+    15 g water (optional)
+
+- name: apple-strudel
+  expected: [ gluten, milk ]
+  text: |
+    Puff pastry
+    Apricot jam (about 300 g | 10 oz)
+    3 apples
+    Ground cinnamon
+    Breadcrumbs / crushed cookies
+    Butter (optional)
+    Powdered sugar (optional)
+
+- name: banana-bread
+  expected: [ gluten, egg, milk, nuts ]
+  text: |
+    2 cups all purpose flour
+    1 1/2 teaspoon baking powder
+    1/2 teaspoon baking soda
+    Spices:
+    1 teaspoon cinnamon
+    1/4 teaspoon nutmeg
+    1/4 teaspoon ginger
+    1/4 teaspoon salt
+    1 1/2 cups mashed bananas (this is around 4-5 bananas)
+    2 eggs
+    1 cup sugar (brown or white is fine)
+    1/2 cup butter
+    1/4 cup crushed walnuts
+
+- name: banana-muffins-with-chocolate
+  expected: [ gluten, egg, milk ]
+  text: |
+    3 bananas
+    100 g / ½ cups butter
+    150 g / ¾ cups sugar
+    2 eggs
+    1½ tsp. cooking powder
+    260 g / 2⅛ cups wheat flour
+    50 g / 1¾ oz dark chocolate
+    50 g / 1¾ oz milk chocolate
+    some vanilla sugar (optional)
+
+- name: blueberry-muffins
+  expected: [ gluten, egg, milk ]
+  text: |
+    2 cups all-purpose flour
+    1 cup granulated sugar
+    1 tablespoon baking powder
+    1/2 teaspoon salt
+    1/2 cup unsalted butter, melted
+    1 cup milk
+    2 large eggs
+    1 teaspoon vanilla extract
+    1 1/2 cups fresh blueberries
+
+- name: bolo-do-caco
+  expected: [ gluten ]
+  text: |
+    Imperial
+    1¾ lb sweet potato
+    8 cups all-purpose flour
+    ⅔ cup water (warm at 75F / 35C)
+    3 tablespoons active dry - yeast
+    3 teaspoons salt
+    Metric
+    750 g sweet potato
+    1 kg all-purpose flour
+    150 ml water (warm at 75F / 35C)
+    3 tablespoons active dry yeast
+    3 teaspoons salt
+
+- name: bread
+  expected: [ gluten ]
+  text: |
+    1 1/2 cups warm water
+    2 and 1/4 teaspoons Active Dry Yeast
+    1 Tsp sugar
+    2 Tbsp  maple syrup, agave, or honey
+    1/2 Tbsp salt
+    3 3/4 cups Unbleached All-Purpose Flour (plus more for rolling / dusting)
+
+- name: bread-pudding
+  expected: [ gluten, egg, milk ]
+  text: |
+    A quarter of a pound of grated stale bread.
+    A quart of milk, boiled with two or three sticks of cinnamon, slightly broken.
+    Eight eggs.
+    A quarter of a pound of sugar.
+    A little grated lemon-peel.
+
+- name: butter-biscuits
+  expected: [ gluten, milk ]
+  text: |
+    Half a pound of butter.
+    Two pounds of flour, sifted
+    Half a pint of milk, or cold water.
+    A salt-spoonful of salt.
+
+- name: chocolate-chip-cookies
+  expected: [ gluten, egg, milk ]
+  text: |
+    230 g melted butter (2 sticks)
+    330 g bread flour
+    5 g salt
+    5 g baking soda
+    100-200 g white sugar
+    100-200 g brown sugar
+    1 egg
+    15 g milk
+    5 g vanilla
+    225 g 50-70% dark chocolate chips or semi-sweet milk chocolate chips
+
+- name: cinnamon-biscuits
+  expected: [ gluten, milk ]
+  text: |
+    1 stick (½ cup / 113g) unsalted butter
+    2 cups (250g) all-purpose flour, plus extra for dusting
+    2 tablespoons (25g) granulated sugar
+    2½ teaspoons (12g) baking powder
+    1 teaspoon (6g) fine sea salt
+    ½ tablespoon (4g) ground cinnamon
+    ½ cup + 2 tablespoons (150ml) cold whole milk
+    4 tablespoons (½ stick / 57g) unsalted butter (for glaze)
+    ¼ cup (50g) granulated sugar (for glaze)
+    1 teaspoon (3g) ground cinnamon (for glaze)
+
+- name: cinnamon-waffles
+  expected: [ gluten, egg, milk ]
+  text: |
+    1/2 lb butter
+    1 cup sugar
+    2 tsp cinnamon
+    3 eggs
+    flour
+
+- name: coconut-flour-bread
+  expected: [ egg ]
+  text: |
+    6 Medium Eggs (or 5 Extra Large)
+    1 Tbsp Coconut Oil
+    ¾ cup Coconut Flour
+    1 tsp Baking Powder
+    Pinch of Salt
+    ½ tsp or less of Xanthan Gum (optional, to have a more stick bread)
+
+- name: cuca-italiana
+  expected: [ gluten, egg, milk ]
+  text: |
+    For the dough:
+    3 cups of all-purpose flour
+    1 1/2 cups of sugar
+    3/4 of a cup of warm water
+    2 eggs
+    6 tablespoons of milk
+    2 tablespoons of lard or butter
+    1 tablespoon of instant dry yeast
+    A pinch of nutmeg
+    1 teaspoon of vanilla essence (optional).
+    Optional herbs and spices: Fennel seeds, cinammon, cloves. Don't put too many though.
+    For the "farofa", the crumbly top:
+    1 cup of sugar
+    1/2 cup of flour
+    2 tablespoons of lard or butter
+    1 teaspoon of vanilla essence
+
+- name: limoncini
+  expected: [ gluten, egg, milk ]
+  text: |
+    Dough:
+    250 g milk
+    25 g brewer's yeast
+    20 g sugar
+    50 g butter
+    650 g 00 or 0 flour
+    2 eggs
+    a pinch of salt
+    Stuffing:
+    3 lemon untreated. Make sure the skin is edible!
+    250 g sugar
+
+- name: mazurek
+  expected: [ gluten, egg, milk, nuts ]
+  text: |
+    2 1/2 cups flour
+    1/4 cup powdered sugar
+    200g (7 oz) butter
+    1 tablespoon 18% sour cream
+    2 egg yolks
+    topping: for example orange jam from 4 oranges
+    optional additional toppings/decorations:
+    walnuts
+    pecans
+    raisins
+    sliced almonds
+
+- name: milus-fast-kvass
+  expected: [ gluten ]
+  text: |
+    500g (1.1 lbs) of the darkest rye bread you can find
+    0.5g (1/8 tsp) dry instant yeast
+    130g (2/3 cup) sugar
+    2 tsp sugar per bottle for carbonation
+
+- name: no-knead-bread
+  expected: [ gluten ]
+  text: |
+    3 c flour
+    1 tsp salt
+    1/4 tsp instant yeast or 1.25/4 tsp active dry yeast
+    1 1/2 cups warm water
+    Oven-safe pan
+
+- name: pavlova
+  expected: [ egg, milk ]
+  text: |
+    2 egg whites
+    1 1/2 cups caster sugar
+    1/2 tsp salt
+    1 tsp white vinegar
+    1 tsp cornflour
+    4 Tbsp boiling water
+    (optional) Whipped cream, fresh fruit such as kiwifruit, passionfruit, and strawberries
+
+- name: pretzels
+  expected: [ gluten ]
+  text: |
+    1 1/5 (355mL) cups water
+    1 1/2 teaspoons dry yeast
+    1-2 teaspoons sugar, honey, barley syrup, or molasses, etc.
+    1-2 teaspoons coarse salt
+    4.5 (650g) cups flour
+    1/4 (70g) cup food-grade sodium hydroxide (lye)
+    5 (1.2L) cups water, for the lye bath
+    2 tablespoons of crunchy finishing salt
+
+- name: sourdough-loaf
+  expected: [ gluten ]
+  text: |
+    100g fed sourdough starter (levain)
+    330g warm water
+    137g bread flour
+    250g all-purpose flour (avoid bleached and enriched)
+    87g rye or whole wheat flour
+    7g sea salt
+
+- name: sourdough-potato-bread
+  expected: [ gluten ]
+  text: |
+    150g boiled potatoes in there skin
+    350g wheat flour
+    50g whole rye flour
+    11g salt
+    150g water
+    250g sourdough
+
+- name: tarta-de-santiago
+  expected: [ egg, nuts ]
+  text: |
+    3 eggs
+    ¾ cup sugar (150 gr)
+    1 ½ cup almond meal (150 gr)
+    ½ teaspoon cinnamon powder
+    ¼ teaspoon salt
+    Zest of 1 lemon
+    Zest of 1 clementine
+    Icing sugar, for dusting on top
+
+- name: tarte-merengada
+  expected: [ gluten, egg, milk ]
+  text: |
+    200g of buttered cookies (shortcake)
+    80g of margarine
+    1 can of condensed milk (370g)
+    3 / 4 lemons ( 1 dl of juice + the outer scrapings )
+    5 eggs
+    150g of sugar

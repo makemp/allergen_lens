@@ -5,9 +5,9 @@ Gem::Specification.new do |spec|
   spec.version     = AllergenLens::VERSION
   spec.authors     = [ "Maciej Kempin" ]
   spec.homepage    = "https://github.com/makemp/allergen_lens"
-  spec.summary     = "Reads a bake recipe and drafts its allergen list, using a small local LLM and plain rules."
+  spec.summary     = "Reads a bake recipe and drafts its allergen list, using a small LLM and plain rules."
   spec.description = "A Rails engine that turns a photo or text of a recipe into a draft list of the 14 UK food " \
-                     "allergens. OCR and the language model run locally; a readable rulebook makes every decision."
+                     "allergens. A small model, through OpenRouter, reads the language; a readable rulebook makes every decision."
   spec.license     = "MIT"
 
   spec.metadata["homepage_uri"] = spec.homepage

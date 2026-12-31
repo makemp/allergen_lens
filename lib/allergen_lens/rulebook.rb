@@ -20,7 +20,7 @@ module AllergenLens
       "nut" => %i[nuts peanuts], "peanut" => %i[peanuts], "soy" => %i[soya], "soya" => %i[soya],
       "sesame" => %i[sesame]
     }.freeze
-    FREE_FROM_PATTERN = /\b(#{FREE_FROM.keys.join("|")}) free\b|\bfree from (#{FREE_FROM.keys.join("|")})\b/
+    FREE_FROM_PATTERN = /\b(#{FREE_FROM.keys.join("|")}) free\b|\b(?:free from|non) (#{FREE_FROM.keys.join("|")})\b/
     VEGAN_PATTERN = /\b(?:vegan|plant based)\b/
     VEGAN = %i[milk egg fish crustaceans molluscs].freeze
 
@@ -51,13 +51,13 @@ module AllergenLens
     # Every allergen the text points to, with the phrase that gave it away.
     def hits(text)
       segments(text).flat_map do |segment|
-        claimed_absent = free_from(segment)
+        absent = claimed_absent(segment)
 
         segment.scan(@pattern).flatten.flat_map do |phrase|
           @phrases.fetch(phrase).map do |allergen, level|
             # A "gluten-free" claim never clears an allergen. It only turns
             # "contains" into "check the packet".
-            Hit.new(allergen:, phrase:, level: claimed_absent.include?(allergen.key) ? :check : level)
+            Hit.new(allergen:, phrase:, level: absent.include?(allergen.key) ? :check : level)
           end
         end
       end.uniq
@@ -68,14 +68,16 @@ module AllergenLens
       self.class.normalize(ingredient).match?(@pattern)
     end
 
+    # Allergens the words claim to be without, such as milk in "vegan butter".
+    def claimed_absent(words)
+      words = self.class.normalize(words)
+      claims = words.scan(FREE_FROM_PATTERN).flatten.compact.flat_map { |word| FREE_FROM.fetch(word) }
+      words.match?(VEGAN_PATTERN) ? claims + VEGAN : claims
+    end
+
     private
       def segments(text)
         self.class.normalize(text).split(/[\n,;()•*\[\]]+/)
-      end
-
-      def free_from(segment)
-        claims = segment.scan(FREE_FROM_PATTERN).flatten.compact.flat_map { |word| FREE_FROM.fetch(word) }
-        segment.match?(VEGAN_PATTERN) ? claims + VEGAN : claims
       end
   end
 end

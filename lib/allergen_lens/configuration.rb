@@ -1,13 +1,15 @@
 module AllergenLens
   class Configuration
-    attr_accessor :ollama_url, :model, :model_timeout,
+    attr_accessor :api_key, :api_url, :model, :reasoning_effort, :model_timeout,
                   :tesseract_command, :ocr_language, :ocr_timeout,
                   :max_text_length, :max_image_bytes
 
     def initialize
-      @ollama_url = ENV.fetch("OLLAMA_URL", "http://127.0.0.1:11434")
-      @model = ENV.fetch("ALLERGEN_LENS_MODEL", "llama3.2")
-      @model_timeout = 60
+      @api_key = ENV["OPEN_ROUTER_API_KEY"]
+      @api_url = "https://openrouter.ai/api/v1"
+      @model = ENV.fetch("ALLERGEN_LENS_MODEL", "qwen/qwen4-35b-a3b")
+      @reasoning_effort = "none"
+      @model_timeout = 20
       @tesseract_command = "tesseract"
       @ocr_language = "eng"
       @ocr_timeout = 20

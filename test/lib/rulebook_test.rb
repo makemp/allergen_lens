@@ -32,6 +32,7 @@ class RulebookTest < ActiveSupport::TestCase
     assert_equal %i[gluten], checked("gluten-free flour")
     assert_empty contained("vegan butter")
     assert_includes checked("vegan butter"), :milk
+    assert_empty contained("non-dairy butter")
   end
 
   test "a free-from claim only covers its own ingredient" do

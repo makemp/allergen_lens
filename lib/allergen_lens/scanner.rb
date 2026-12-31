@@ -1,18 +1,15 @@
-require "did_you_mean"
-
 module AllergenLens
   # Recipe in, draft allergen list out.
   #
-  # The rules read the original text first. The model then lists the ingredients
-  # and the rules read that list too, which catches words the rules could not
-  # match on their own, such as "flor" or "buttr". The model can add findings
-  # but can never remove one.
+  # The rules read the original text first. The model then quotes each ingredient
+  # and says what it is called, and the rules read those names too. That catches
+  # words the rules could not match on their own, such as "flor" or "chocklate".
+  #
+  # The model can add a finding, or turn "contains" into "check the packet". It
+  # can never remove one.
   class Scanner
-    # How alike two words must be (Jaro-Winkler, 0..1) to count as the same one.
-    SIMILAR = 0.85
-
     def initialize(config: AllergenLens.config, rulebook: Rulebook.default,
-                   reader: Tesseract.new(config), model: Ollama.new(config))
+                   reader: Tesseract.new(config), model: OpenRouter.new(config))
       @config = config
       @rulebook = rulebook
       @reader = reader
@@ -34,15 +31,16 @@ module AllergenLens
       end
 
       ingredients, model_error = ask_model(text)
-      hits = @rulebook.hits(text) + model_hits(ingredients, text)
+      hits = text_hits(text, ingredients) + model_hits(text, ingredients)
       contains = findings(hits.select { |hit| hit.level == :contains })
       check = findings(hits.select { |hit| hit.level == :check })
       certain = contains.map(&:allergen)
 
       Result.new(
-        text:, ingredients:, contains:, model_error:,
+        text:, contains:, model_error:,
+        ingredients: ingredients.map(&:name),
         check: check.reject { |finding| certain.include?(finding.allergen) },
-        unrecognised: ingredients.reject { |ingredient| @rulebook.recognises?(ingredient) }
+        unrecognised: ingredients.reject { |ingredient| recognised?(ingredient) }.map(&:written)
       )
     end
 
@@ -53,31 +51,60 @@ module AllergenLens
         [ [], error.message ]
       end
 
-      def model_hits(ingredients, text)
-        recipe = Rulebook.normalize(text)
-        words = recipe.split(/[^[:alpha:]]+/).uniq
-
-        ingredients.flat_map { |ingredient| @rulebook.hits(ingredient) }.uniq.filter_map do |hit|
-          # The rules already judged this phrase in context. The model may have
-          # dropped the "gluten-free" or "coconut" that came before it.
-          next if recipe.match?(/\b#{Regexp.escape(hit.phrase)}/)
-
-          written_down?(hit.phrase, words) ? hit : hit.with(level: :check)
+      # What the rules find in the recipe itself. When the model reads those
+      # words as something else, such as "cocoa-nut" as coconut, the finding
+      # drops to "check the packet".
+      def text_hits(text, ingredients)
+        @rulebook.hits(text).map do |hit|
+          sources = ingredients.select { |ingredient| mentions?(flat(ingredient.written), hit.phrase) }
+          doubtful = sources.any? && sources.all? { |ingredient| cleared?(ingredient, hit.allergen) }
+          doubtful ? hit.with(level: :check) : hit
         end
       end
 
-      # Guards against made-up ingredients: each word must resemble one that is
-      # really in the recipe.
-      def written_down?(phrase, words)
-        phrase.split.all? do |word|
-          words.any? { |candidate| alike?(word, candidate) }
+      # What the rules find in the names the model gave.
+      def model_hits(text, ingredients)
+        recipe = flat(text)
+
+        ingredients.flat_map do |ingredient|
+          written = flat(ingredient.written)
+          quoted = !written.empty? && recipe.include?(written)
+          claimed_absent = @rulebook.claimed_absent(ingredient.written)
+
+          name_hits(ingredient).filter_map do |hit|
+            # The rules already judged this phrase where it stands in the recipe.
+            next if mentions?(recipe, hit.phrase)
+
+            # Made-up ingredients and "vegan butter" are only worth a check.
+            sure = quoted && !claimed_absent.include?(hit.allergen.key)
+            sure ? hit : hit.with(level: :check)
+          end
         end
       end
 
-      # Jaro-Winkler is harsh on short words, so "egs" needs the one-letter rule.
-      def alike?(word, candidate)
-        DidYouMean::Levenshtein.distance(word, candidate) <= 1 ||
-          DidYouMean::JaroWinkler.distance(word, candidate) >= SIMILAR
+      # Synonyms can be too specific, such as "milk chocolate" for chocolate, so
+      # only the corrected name can say "contains".
+      def name_hits(ingredient)
+        synonyms = ingredient.names.drop(1).flat_map { |name| @rulebook.hits(name) }
+        (@rulebook.hits(ingredient.name) + synonyms.map { |hit| hit.with(level: :check) }).uniq
+      end
+
+      # Only the corrected name counts here too: "coco nut" is a synonym for
+      # coconut, and the rules would read it as a nut.
+      def cleared?(ingredient, allergen)
+        @rulebook.recognises?(ingredient.name) && @rulebook.hits(ingredient.name).none? { |hit| hit.allergen == allergen }
+      end
+
+      def recognised?(ingredient)
+        ingredient.names.any? { |name| @rulebook.recognises?(name) }
+      end
+
+      def mentions?(text, phrase)
+        text.match?(/\b#{Regexp.escape(phrase)}/)
+      end
+
+      def flat(text)
+        Rulebook.normalize(text).split.join(" ")
       end
 
       def findings(hits)
